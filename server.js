@@ -1,16 +1,27 @@
 const express = require("express")
 const sqlite3 = require("sqlite3").verbose()
+const path = require("path")
 
 const app = express()
 
 app.use(express.json())
-app.use(express.static("public"))
-
-const db = new sqlite3.Database("./database.db")
 
 /* =========================
-CREAR TABLAS
+ARCHIVOS ESTÁTICOS
 ========================= */
+
+app.use(express.static(path.join(__dirname, "public")))
+
+/* 🔥 SOLUCIÓN RENDER */
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "index.html"))
+})
+
+/* =========================
+BASE DE DATOS
+========================= */
+
+const db = new sqlite3.Database("./database.db")
 
 db.serialize(()=>{
 
@@ -108,7 +119,7 @@ db.run(
 })
 
 /* =========================
-PRODUCCION
+PRODUCCIÓN
 ========================= */
 
 app.post("/api/pedidos/producir",(req,res)=>{
