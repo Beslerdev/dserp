@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>DSERP</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+<div class="flex">
+
+<div class="w-64 bg-green-800 text-white min-h-screen p-4">
+
+<h1 class="text-xl mb-6">DSERP</h1>
+
+<button onclick="cargar('dashboard')" class="block mb-2 w-full text-left">Dashboard</button>
+<button onclick="cargar('clientes')" class="block mb-2 w-full text-left">Clientes</button>
+<button onclick="cargar('productos')" class="block mb-2 w-full text-left">Productos</button>
+<button onclick="cargar('pedidos')" class="block mb-2 w-full text-left">Pedidos</button>
+<button onclick="cargar('produccion')" class="block mb-2 w-full text-left">Producción</button>
+
+</div>
+
+<div id="contenido" class="flex-1 p-6"></div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
